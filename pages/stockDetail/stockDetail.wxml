@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 股票基本信息 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx;">
+      <view>
+        <view style="font-size: 48rpx; font-weight: bold;">{{stockInfo.name}}</view>
+        <view style="font-size: 32rpx; color: #666; margin-top: 8rpx;">{{stockInfo.code}}</view>
+      </view>
+      <view style="text-align: right;">
+        <view style="font-size: 56rpx; font-weight: bold; color: {{stockInfo.change >= 0 ? '#f5222d' : '#52c41a'}};">
+          {{stockInfo.currentPrice}}
+        </view>
+        <view style="font-size: 32rpx; color: {{stockInfo.change >= 0 ? '#f5222d' : '#52c41a'}};">
+          {{stockInfo.change >= 0 ? '+' : ''}}{{stockInfo.change}}%
+        </view>
+      </view>
+    </view>
+    
+    <!-- 关键信息 -->
+    <view style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20rpx; margin-top: 32rpx;">
+      <view style="background: #fafafa; padding: 24rpx; border-radius: 8rpx;">
+        <view style="color: #999; font-size: 26rpx;">涨停日期</view>
+        <view style="font-size: 32rpx; margin-top: 8rpx;">{{stockInfo.ztDate || '--'}}</view>
+      </view>
+      <view style="background: #fafafa; padding: 24rpx; border-radius: 8rpx;">
+        <view style="color: #999; font-size: 26rpx;">涨停价格</view>
+        <view style="font-size: 32rpx; margin-top: 8rpx;">{{stockInfo.ztPrice}}</view>
+      </view>
+      <view style="background: #fafafa; padding: 24rpx; border-radius: 8rpx;">
+        <view style="color: #999; font-size: 26rpx;">当前/涨停</view>
+        <view style="font-size: 32rpx; margin-top: 8rpx; color: #1890ff;">
+          {{stockInfo.priceRatio || '--'}}%
+        </view>
+      </view>
+      <view style="background: #fafafa; padding: 24rpx; border-radius: 8rpx;">
+        <view style="color: #999; font-size: 26rpx;">市场</view>
+        <view style="font-size: 32rpx; margin-top: 8rpx;">{{stockInfo.marketName}}</view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 图表区域 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 24rpx;">走势图</view>
+    <view style="text-align: center; padding: 60rpx;">
+      <image src="/images/chart_placeholder.png" style="width: 400rpx; height: 300rpx;"></image>
+      <view style="margin-top: 24rpx; color: #999;">图表功能开发中</view>
+    </view>
+  </view>
+  
+  <!-- 选股条件满足情况 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 24rpx;">选股条件</view>
+    <view wx:for="{{conditions}}" wx:key="text" style="display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #f0f0f0;">
+      <view style="width: 40rpx; height: 40rpx; border-radius: 50%; background: {{item.met ? '#52c41a' : '#f5222d'}}; display: flex; align-items: center; justify-content: center; margin-right: 20rpx;">
+        <text style="color: white; font-size: 24rpx;">{{item.met ? '✓' : '✗'}}</text>
+      </view>
+      <view style="flex: 1;">
+        <view>{{item.text}}</view>
+        <view wx:if="{{item.detail}}" style="font-size: 26rpx; color: #999; margin-top: 4rpx;">{{item.detail}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,125 @@
+<!-- pages/settings/settings.wxml -->
+<view class="settings-container">
+  <!-- 头部 -->
+  <view class="settings-header">
+    <text class="title">筛选条件设置</text>
+    <text class="subtitle">调整您的选股策略参数</text>
+  </view>
+
+  <!-- 涨停板条件 -->
+  <view class="section">
+    <view class="section-title">📈 涨停板条件</view>
+    
+    <view class="condition-item">
+      <text class="condition-label">10日内只有1次涨停</text>
+      <switch checked="{{condition1}}" bindchange="toggleCondition1" color="#1890ff" />
+    </view>
+
+    <view class="condition-item">
+      <text class="condition-label">非上一交易日涨停</text>
+      <switch checked="{{condition2}}" bindchange="toggleCondition2" color="#1890ff" />
+    </view>
+
+    <view class="condition-item">
+      <text class="condition-label">当前价格在涨停价95%-110%之间</text>
+      <switch checked="{{condition3}}" bindchange="toggleCondition3" color="#1890ff" />
+    </view>
+
+    <view class="condition-item">
+      <text class="condition-label">10日内有主力入场迹象</text>
+      <switch checked="{{condition4}}" bindchange="toggleCondition4" color="#1890ff" />
+    </view>
+  </view>
+
+  <!-- 价格范围 -->
+  <view class="section">
+    <view class="section-title">💰 价格范围（元）</view>
+    <view class="range-container">
+      <input 
+        class="range-input" 
+        type="number" 
+        placeholder="最低价" 
+        value="{{minPrice}}"
+        bindinput="onMinPriceInput"
+      />
+      <text class="range-separator">至</text>
+      <input 
+        class="range-input" 
+        type="number" 
+        placeholder="最高价" 
+        value="{{maxPrice}}"
+        bindinput="onMaxPriceInput"
+      />
+    </view>
+    <slider 
+      min="0" 
+      max="500" 
+      step="1" 
+      value="{{priceSlider}}"
+      bindchange="onPriceSliderChange"
+      activeColor="#1890ff"
+      backgroundColor="#e8e8e8"
+      block-size="20"
+      show-value
+    />
+  </view>
+
+  <!-- 市场切换 -->
+  <view class="section">
+    <view class="section-title">🏛️ 市场切换</view>
+    <view class="market-tabs">
+      <view 
+        class="market-tab {{currentMarket === 'sh' ? 'market-active' : ''}}"
+        bindtap="switchMarket"
+        data-market="sh"
+      >
+        沪深A股
+      </view>
+      <view 
+        class="market-tab {{currentMarket === 'hk' ? 'market-active' : ''}}"
+        bindtap="switchMarket"
+        data-market="hk"
+      >
+        港股
+      </view>
+      <view 
+        class="market-tab {{currentMarket === 'us' ? 'market-active' : ''}}"
+        bindtap="switchMarket"
+        data-market="us"
+      >
+        美股
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他设置 -->
+  <view class="section">
+    <view class="section-title">⚙️ 其他设置</view>
+    
+    <view class="condition-item">
+      <text class="condition-label">仅显示自选股</text>
+      <switch checked="{{showFavoritesOnly}}" bindchange="toggleFavorites" color="#1890ff" />
+    </view>
+
+    <view class="condition-item">
+      <text class="condition-label">推送提醒</text>
+      <switch checked="{{enableNotifications}}" bindchange="toggleNotifications" color="#1890ff" />
+    </view>
+
+    <view class="condition-item">
+      <text class="condition-label">自动更新数据</text>
+      <switch checked="{{autoUpdate}}" bindchange="toggleAutoUpdate" color="#1890ff" />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-reset" bindtap="resetSettings">恢复默认</button>
+    <button class="btn-save" bindtap="saveSettings">保存设置</button>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-note">
+    <text>设置将在下次筛选时生效</text>
+  </view>
+</view>

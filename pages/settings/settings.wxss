@@ -1,0 +1,154 @@
+/* pages/settings/settings.wxss */
+
+.settings-container {
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 头部 */
+.settings-header {
+  background: linear-gradient(135deg, #1890ff, #36cfc9);
+  color: white;
+  padding: 60rpx 40rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.settings-header .title {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.settings-header .subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 区块 */
+.section {
+  background: white;
+  margin: 30rpx;
+  padding: 40rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+  display: flex;
+  align-items: center;
+}
+
+/* 条件项 */
+.condition-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.condition-item:last-child {
+  border-bottom: none;
+}
+
+.condition-label {
+  font-size: 30rpx;
+  color: #333;
+  flex: 1;
+  margin-right: 30rpx;
+  line-height: 1.4;
+}
+
+/* 价格范围 */
+.range-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.range-input {
+  flex: 1;
+  background: #f5f5f5;
+  padding: 24rpx 30rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.range-separator {
+  margin: 0 40rpx;
+  font-size: 30rpx;
+  color: #666;
+}
+
+/* 市场切换 */
+.market-tabs {
+  display: flex;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 8rpx;
+}
+
+.market-tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 8rpx;
+  transition: all 0.3s;
+}
+
+.market-active {
+  background: #1890ff;
+  color: white !important;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  margin: 60rpx 30rpx 30rpx;
+  gap: 30rpx;
+}
+
+.btn-reset, .btn-save {
+  flex: 1;
+  padding: 32rpx 0;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.btn-reset {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-save {
+  background: #1890ff;
+  color: white;
+  box-shadow: 0 6rpx 20rpx rgba(24, 144, 255, 0.3);
+}
+
+.btn-save:active {
+  background: #0c7de3;
+  transform: translateY(2rpx);
+}
+
+/* 底部提示 */
+.footer-note {
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+  margin-top: 30rpx;
+}

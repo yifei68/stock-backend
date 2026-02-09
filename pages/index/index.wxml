@@ -1,0 +1,149 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 标题和统计 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="font-size: 40rpx; font-weight: bold; color: #1890ff;">智能选股系统</view>
+    <view style="margin-top: 16rpx; color: #666;">服务商微信：yifei68</view>
+    <view style="margin-top: 24rpx; display: flex; justify-content: space-between;">
+      <view>
+        <view style="font-size: 28rpx; color: #999;">沪深A股</view>
+        <view style="font-size: 36rpx; font-weight: bold;">{{totalStocks}} 只</view>
+      </view>
+      <view>
+        <view style="font-size: 28rpx; color: #999;">筛选结果</view>
+        <view style="font-size: 36rpx; font-weight: bold; color: #1890ff;">{{filteredCount}} 只</view>
+      </view>
+      <view>
+        <view style="font-size: 28rpx; color: #999;">更新时间</view>
+        <view style="font-size: 28rpx;">{{updateTime}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="font-size: 32rpx; font-weight: bold; margin-bottom: 24rpx;">筛选条件</view>
+    
+    <view style="margin-bottom: 20rpx;">
+      <view style="margin-bottom: 12rpx; color: #666;">涨停板条件</view>
+      <view style="display: flex; flex-wrap: wrap; gap: 16rpx;">
+        <view 
+          wx:for="{{ztConditions}}" 
+          wx:key="index"
+          class="tag {{item.selected ? 'tag-active' : ''}}"
+          bindtap="toggleCondition"
+          data-index="{{index}}"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+    
+    <view style="margin-bottom: 20rpx;">
+      <view style="margin-bottom: 12rpx; color: #666;">价格范围</view>
+      <view style="display: flex; align-items: center; gap: 20rpx;">
+        <input 
+          class="input" 
+          style="flex: 1;" 
+          type="digit" 
+          placeholder="最低价" 
+          value="{{priceRange[0]}}"
+          bindinput="onMinPriceInput"
+        />
+        <text>至</text>
+        <input 
+          class="input" 
+          style="flex: 1;" 
+          type="digit" 
+          placeholder="最高价" 
+          value="{{priceRange[1]}}"
+          bindinput="onMaxPriceInput"
+        />
+      </view>
+    </view>
+    
+    <view style="display: flex; gap: 20rpx; margin-top: 32rpx;">
+      <view class="btn-primary" style="flex: 1;" bindtap="startScreening">
+        {{isScreening ? '停止筛选' : '开始筛选'}}
+      </view>
+      <view 
+        class="btn-primary" 
+        style="flex: 1; background: #52c41a;" 
+        bindtap="exportResults"
+        wx:if="{{filteredStocks.length > 0}}"
+      >
+        导出结果
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选结果 -->
+  <view class="card" style="padding: 32rpx;">
+    <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx;">
+      <view style="font-size: 32rpx; font-weight: bold;">筛选结果</view>
+      <view style="color: #1890ff;" bindtap="clearResults" wx:if="{{filteredStocks.length > 0}}">
+        清空
+      </view>
+    </view>
+    
+    <view wx:if="{{filteredStocks.length === 0}}">
+      <view style="text-align: center; padding: 80rpx; color: #999;">
+        <image src="/images/empty.png" style="width: 200rpx; height: 200rpx; margin-bottom: 32rpx;"></image>
+        <view>暂无筛选结果</view>
+        <view style="margin-top: 16rpx; font-size: 28rpx;">点击"开始筛选"开始选股</view>
+      </view>
+    </view>
+    
+    <view wx:else>
+      <!-- 市场切换 -->
+      <view style="display: flex; margin-bottom: 24rpx; background: #fafafa; border-radius: 8rpx; padding: 4rpx;">
+        <view 
+          wx:for="{{marketTypes}}"
+          wx:key="value"
+          style="flex: 1; text-align: center; padding: 16rpx; border-radius: 8rpx;"
+          class="{{currentMarket === item.value ? 'market-active' : ''}}"
+          bindtap="switchMarket"
+          data-market="{{item.value}}"
+        >
+          {{item.label}} ({{marketCounts[item.value] || 0}})
+        </view>
+      </view>
+      
+      <!-- 股票列表 -->
+      <scroll-view scroll-y style="height: 800rpx;">
+        <view 
+          wx:for="{{currentMarketStocks}}"
+          wx:key="code"
+          class="stock-item"
+          bindtap="viewStockDetail"
+          data-code="{{item.code}}"
+        >
+          <view>
+            <view class="stock-name">{{item.name}}</view>
+            <view class="stock-code">{{item.code}}</view>
+            <view style="font-size: 26rpx; color: #999; margin-top: 8rpx;">
+              涨停日: {{item.ztDate || '--'}}
+            </view>
+          </view>
+          <view style="text-align: right;">
+            <view class="stock-price">{{item.currentPrice}}</view>
+            <view class="stock-change {{item.change >= 0 ? 'stock-up' : 'stock-down'}}">
+              {{item.change >= 0 ? '+' : ''}}{{item.change}}%
+            </view>
+            <view style="font-size: 26rpx; color: #999; margin-top: 8rpx;">
+              涨停价: {{item.ztPrice}}
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载弹窗 -->
+<view wx:if="{{isLoading}}" class="loading-modal">
+  <view class="loading-content">
+    <view class="loader"></view>
+    <view style="margin-top: 32rpx;">{{loadingText}}</view>
+  </view>
+</view>
